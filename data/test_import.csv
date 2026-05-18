@@ -1,0 +1,8 @@
+timestamp,country,country_code,fuel_type,price,currency,unit,source
+2026-04-01T00:00:00,Germany,DE,gasoline,1.74,EUR,liter,csv_manual
+2026-04-01T00:00:00,Germany,DE,diesel,1.61,EUR,liter,csv_manual
+2026-04-01T00:00:00,France,FR,gasoline,1.81,EUR,liter,csv_manual
+2026-04-01T00:00:00,France,FR,diesel,1.69,EUR,liter,csv_manual
+2026-04-01T00:00:00,Poland,PL,lpg,0.72,EUR,liter,csv_manual
+2026-05-01T00:00:00,Germany,DE,gasoline,1.79,EUR,liter,csv_manual
+2026-05-01T00:00:00,France,FR,diesel,1.71,EUR,liter,csv_manual

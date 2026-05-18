@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fuel Tracker</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background: #f5f5f5;
+    }
+
+    h1, h2 {
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button, select, input[type="date"], input[type="file"] {
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: white;
+      padding: 14px;
+      border-radius: 10px;
+      min-width: 180px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+
+    canvas {
+      background: white;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Fuel Price Tracker</h1>
+
+  <div class="card controls">
+    <button onclick="loadRealSource()">Загрузить данные из OpenVan API</button>
+
+    <input type="file" id="csvFile" accept=".csv" />
+    <button onclick="uploadCsv()">Загрузить CSV</button>
+
+    <button onclick="deleteAllData()">Удалить все данные</button>
+
+    <select id="countryFilter">
+      <option value="">Все страны</option>
+    </select>
+
+    <select id="fuelTypeFilter">
+      <option value="">Все типы топлива</option>
+      <option value="gasoline">Gasoline</option>
+      <option value="diesel">Diesel</option>
+      <option value="lpg">LPG</option>
+    </select>
+
+    <input type="date" id="dateFrom" />
+    <input type="date" id="dateTo" />
+
+    <button onclick="applyFilters()">Применить фильтры</button>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Динамика цен</h2>
+      <canvas id="trendChart" height="120"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>Средняя цена по странам</h2>
+      <canvas id="countryChart" height="120"></canvas>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Топ стран</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Страна</th>
+            <th>Средняя цена</th>
+            <th>Мин.</th>
+            <th>Макс.</th>
+            <th>Записей</th>
+          </tr>
+        </thead>
+        <tbody id="country-stats-body"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>История загрузок ETL</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Источник</th>
+            <th>Файл</th>
+            <th>Загружено</th>
+            <th>Пропущено</th>
+            <th>Ошибок</th>
+            <th>Дата</th>
+            <th>Действие</th>
+          </tr>
+        </thead>
+        <tbody id="etl-runs-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Записи датасета</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Дата</th>
+          <th>Страна</th>
+          <th>Тип топлива</th>
+          <th>Цена</th>
+          <th>Валюта</th>
+          <th>Источник</th>
+        </tr>
+      </thead>
+      <tbody id="prices-body"></tbody>
+    </table>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
